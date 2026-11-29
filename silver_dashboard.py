@@ -52,7 +52,7 @@ def bars(frame: pd.DataFrame, label: str, title: str) -> alt.Chart:
 
 
 def render(gold: Path) -> None:
-    st.title("NYC Yellow Taxi - Silver Analytics")
+    st.title("NYC Yellow TAXI Dashboard")
     st.caption("Interactive trip and quality metrics computed from the supplied Silver snapshot.")
     try:
         paths = [gold / name for name in ("manifest.json", "trips.parquet", "zones.parquet")]
@@ -286,7 +286,7 @@ def render(gold: Path) -> None:
             st.altair_chart(
                 alt.Chart(results["status"]).mark_arc(innerRadius=65).encode(
                     theta=alt.Theta("trips:Q"),
-                    color=alt.Color("status:N", scale=STATUS_COLORS),
+                    color=alt.Color("status:N", scale=STATUS_COLORS, title="Quality status"),
                     tooltip=["status:N", alt.Tooltip("trips:Q", format=",")],
                 ),
                 width="stretch",
