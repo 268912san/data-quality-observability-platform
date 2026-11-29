@@ -286,7 +286,7 @@ def render(gold: Path) -> None:
             st.altair_chart(
                 alt.Chart(results["status"]).mark_arc(innerRadius=65).encode(
                     theta=alt.Theta("trips:Q"),
-                    color=alt.Color("status:N", scale=STATUS_COLORS, title="Quality status"),
+                    color=alt.Color("status:N", scale=STATUS_COLORS),
                     tooltip=["status:N", alt.Tooltip("trips:Q", format=",")],
                 ),
                 width="stretch",
